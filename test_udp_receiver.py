@@ -45,7 +45,6 @@ def test_receive():
             while True:
                 try:
                     data, addr = sock.recvfrom(2048)
-                    
                     # Check for header
                     if not header_received and data[:5] == b"FPIMG":
                         if len(data) >= 20:

@@ -92,12 +92,12 @@ void setup() {
     while (1); // Stop execution
   }
 
-  //  if(fingerprint.setBaudrate(115200)){
-  //    Serial.println("set 115200 sensor!");
-  //  }else{
-  //
-  //    Serial.println("Failed to set buad rate sensor!");
-  //  }
+//    if(fingerprint.setBaudrate(115200)){
+//      Serial.println("set 115200 sensor!");
+//    }else{
+//  
+//      Serial.println("Failed to set buad rate sensor!");
+//    }
 }
 
 void loop() {
@@ -194,7 +194,7 @@ void sendImageViaUDP() {
   Serial.println("\n=== Image sent successfully! ===");
   
   // Display image preview (show first few pixels as ASCII art)
-  displayImagePreview();
+//  displayImagePreview();
 }
 
 void displayImagePreview() {

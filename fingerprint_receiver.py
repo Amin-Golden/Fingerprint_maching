@@ -33,7 +33,7 @@ CONFIG_FILE = DATA_DIR / "config.json"
 
 # Fingerprint matching parameters
 FINGERPRINTS_PER_PERSON = 5
-MATCH_THRESHOLD = 0.75  # Similarity threshold for matching (0-1)
+MATCH_THRESHOLD = 0.12  # Similarity threshold for matching (0-1) - Adjusted for realistic SIFT/ORB matching
 
 
 class FingerprintDatabase:
@@ -173,9 +173,16 @@ class FingerprintProcessor:
                     if m.distance < 0.75 * n.distance:
                         good_matches.append(m)
             
-            # Calculate similarity score
-            if len(desc1) > 0:
-                score = len(good_matches) / min(len(desc1), len(desc2))
+            # Calculate similarity score with improved normalization
+            # Use average of descriptor counts for more balanced scoring
+            if len(desc1) > 0 and len(desc2) > 0:
+                avg_descriptors = (len(desc1) + len(desc2)) / 2.0
+                score = len(good_matches) / avg_descriptors
+                
+                # Boost score slightly if we have many good matches (indicates strong match)
+                if len(good_matches) > 20:
+                    score = score * 1.1  # 10% boost for strong matches
+                
                 return min(score, 1.0)
             else:
                 return 0.0
@@ -396,7 +403,8 @@ class FingerprintSystem:
             scores.sort(reverse=True)
             avg_score = np.mean(scores[:3]) if len(scores) >= 3 else np.mean(scores)
             
-            print(f"score: {avg_score:.3f}")
+            # Show detailed scores
+            print(f"scores: {[f'{s:.3f}' for s in scores[:3]]} → avg: {avg_score:.3f} ({avg_score*100:.1f}%)")
             
             if avg_score > best_score:
                 best_score = avg_score

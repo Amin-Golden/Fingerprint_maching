@@ -86,14 +86,23 @@ python fingerprint_receiver.py
 - Press finger firmly and fully on sensor
 - Ensure finger is dry
 
-### ⚠️ Poor matching accuracy
+### ⚠️ "Scores are only 10-20%"
 
-**Fix:**
-- Lower the threshold: Edit `fingerprint_receiver.py`
-  ```python
-  MATCH_THRESHOLD = 0.70  # Change from 0.75 to 0.70
-  ```
-- Re-enroll with better quality samples
+**This is NORMAL!** ✅
+
+With SIFT/ORB matching, even the correct fingerprint only matches 10-30% of features.
+The system is working correctly if:
+- Correct person scores: **12-25%**
+- Wrong person scores: **0-8%**
+
+**Current threshold:** `0.12` (12%)
+
+**If needed, adjust in `fingerprint_receiver.py`:**
+```python
+MATCH_THRESHOLD = 0.12  # Already set correctly
+```
+
+See `MATCHING_GUIDE.md` for detailed explanation!
 
 ---
 

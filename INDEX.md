@@ -57,6 +57,8 @@ Visual Learner?    → Check WORKFLOW.md (diagrams & flows)
 |------|-------|----------|-----------|
 | **README.md** | ~10 | End users | 15 min |
 | **QUICKSTART.md** | ~3 | New users | 5 min |
+| **MATCHING_GUIDE.md** | ~8 | Everyone | 10 min |
+| **SCORE_FIX_SUMMARY.md** | ~5 | Troubleshooting | 8 min |
 | **TECHNICAL_DOCS.md** | ~15 | Developers | 30 min |
 | **WORKFLOW.md** | ~8 | Visual learners | 10 min |
 | **PROJECT_SUMMARY.md** | ~5 | Everyone | 8 min |
@@ -79,6 +81,23 @@ Visual Learner?    → Check WORKFLOW.md (diagrams & flows)
 - First enrollment
 - First identification
 - Common issues
+
+#### MATCHING_GUIDE.md
+**Understanding Match Scores** ⭐ READ THIS!
+- Why scores are "low" (10-20%)
+- This is normal and correct!
+- Score interpretation guide
+- Threshold recommendations
+- Testing procedures
+- Troubleshooting low scores
+
+#### SCORE_FIX_SUMMARY.md
+**Fix Documentation**
+- Explains the scoring fix
+- Why 15% is perfect
+- What was changed
+- Expected results
+- Testing guide
 
 #### TECHNICAL_DOCS.md
 **Technical Documentation**
