@@ -22,8 +22,17 @@ const char* password = "amin% 1993";
 
 // UDP settings
 WiFiUDP udp;
-const char* pcIP = "192.168.1.104";  // Change to your PC's IP address
-const int udpPort = 8889;            // Different port for image data
+const char* pcIP = "192.168.1.100";  // Change to your PC's IP address
+const int udpPort = 8890;            // Different port for image data
+
+// ⚡ Define static network info
+IPAddress local_IP(192, 168, 1, 121);   // ESP32 static IP
+IPAddress gateway(192, 168, 1, 1);      // Your router gateway
+IPAddress subnet(255, 255, 255, 0);     // Subnet mask
+IPAddress primaryDNS(8, 8, 8, 8);       // (optional)
+IPAddress secondaryDNS(8, 8, 4, 4);     // (optional)
+
+
 #define IMAGE_WIDTH 64
 #define IMAGE_HEIGHT 80
 uint16_t imageSize = 5120 ;
@@ -51,6 +60,11 @@ void setup() {
   }
   // Connect to WiFi
   Serial.print("Connecting to WiFi");
+    // Set static IP
+  if (!WiFi.config(local_IP, gateway, subnet, primaryDNS, secondaryDNS)) {
+    Serial.println("⚠️ STA Failed to configure");
+  }
+
   WiFi.begin(ssid, password);
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
